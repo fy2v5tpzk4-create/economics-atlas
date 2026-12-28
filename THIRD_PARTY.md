@@ -42,6 +42,20 @@ These tools and dependencies are **not bundled**. Versions refer to the RC4 deve
 
 核验依据包括文件树和 Git 历史、模块导入、构建产物、npm 锁文件、已安装 Python wheel 许可文件、PyPI 版本记录及 GitHub Actions 的仓库许可元数据。浏览器和 CI 工具未随包分发，其内部组件未逐个完成再分发审查。此次判断限于独立安装和使用这些工具。上游链接的条款可能变化，依赖变动时须重新核查。
 
+## GitHub CI · 公开仓库的测试工具
+
+上表保留原快照所用工具的声明。下表记录 GitHub CI 后续更新的版本，仍由运行环境单独安装。测试工具不随代码分发。
+The original notices above remain in place. The following pins supersede the earlier CI versions. Actions are pinned to verified upstream release commits. Wheel hashes are checked against PyPI. The browser binaries follow the pinned Playwright release.
+
+| Tool | Version | Terms | Use |
+|---|---|---|---|
+| [actions/checkout](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE) | v7.0.1, 3d3c42e | MIT at repository level | CI only |
+| [actions/setup-node](https://github.com/actions/setup-node/blob/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/LICENSE) | v7.2.0, 8fccf15 | MIT at repository level | CI only |
+| [actions/setup-python](https://github.com/actions/setup-python/blob/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0/LICENSE) | v7.1.0, 6d4fd22 | MIT at repository level | CI only |
+| [playwright](https://pypi.org/project/playwright/1.66.1/) | 1.66.1 | Apache-2.0 · PyPI metadata | Browser tests only |
+| [greenlet](https://pypi.org/project/greenlet/3.5.6/) | 3.5.6 | MIT AND PSF-2.0 · PyPI metadata | Browser tests only |
+| [pyee](https://pypi.org/project/pyee/16.1.2/) | 16.1.2 | MIT · PyPI metadata | Browser tests only |
+
 ## RC4 核对
 
 审计代码使用标准库。长期模拟表及统计数据由项目引擎生成。两份 Cambridge Version 2 考纲仅用于核对主题，未收录原文。引用机构名称仅用于识别资料，不表示认证或背书。外部工具及参考文献未按本项目 MIT 许可证重新授权。

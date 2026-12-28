@@ -55,3 +55,9 @@ node test/long-run.js > ../long.json
 node scripts/simulation-report.js ../long.json > ../long.md
 diff -u docs/long-run.md ../long.md
 ~~~
+
+## Dependency reviews / 依赖更新
+
+Compare proposed Action pins with the upstream tag and license. Check Python wheel hashes, compatibility and advisories for the CI platform. Keep the original notices and update the tool inventory. After review, refresh the notice fingerprint in the workflow and the file list in [the release procedure](docs/releasing.md). A dependency proposal alone will fail the integrity check until its manifest is updated.
+
+依赖更新必须同时复核来源、版本、许可与校验值。自动提案缺少更新后的清单时，先审核并补齐清单，再运行完整检查。
