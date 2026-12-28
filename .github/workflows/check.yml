@@ -1,0 +1,79 @@
+name: Atlas checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify source manifest and reviewed licensing
+        run: |
+          sha256sum --check --quiet SOURCE.sha256
+          node --input-type=module -e "import {readFileSync} from 'node:fs'; import {strict as assert} from 'node:assert'; const manifest = p => JSON.parse(readFileSync(p)); assert.equal(manifest('package.json').license,'MIT'); assert.equal(manifest('package-lock.json').packages[''].license,'MIT')"
+          # Update these fingerprints only after reviewing any notice changes.
+          sha256sum -c - <<'NOTICES'
+          68399e59b5ccd8d76bda93bc13858a109a0fe2671135f10b8986f7c68e9f1022  LICENSE
+          6a3c03f6d771f197bd4e1e79f7943d0fad4a8aec2a03986dd92fdebe3d9ef420  THIRD_PARTY.md
+          NOTICES
+      - name: Build twice, check files and audit dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm audit --audit-level=moderate
+          npm run build
+          sha256sum dist/index.html dist/sw.js > "$RUNNER_TEMP/runtime-checksums"
+          sha256sum dist/* > "$RUNNER_TEMP/checksums"
+          npm run build
+          sha256sum --check "$RUNNER_TEMP/checksums"
+          node scripts/parameters.js | diff -u docs/policies.md -
+          python scripts/preflight.py --history
+          python scripts/audit_tools.py
+      - run: npm test
+      - name: Browser and private room checks
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-test.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium webkit
+          python test/browser.py
+          python test/tutorial.py
+          python test/first.py
+          python test/perspective.py
+          python test/classroom.py
+          python test/room.py
+      - name: Test upgrade when the previous local tag is available
+        run: |
+          if git rev-parse --verify --quiet refs/tags/v1.0.0-rc.3; then
+            mkdir "$RUNNER_TEMP/previous"
+            git archive refs/tags/v1.0.0-rc.3 | tar -x -C "$RUNNER_TEMP/previous"
+            (cd "$RUNNER_TEMP/previous" && node build.js)
+            python test/upgrade.py "$RUNNER_TEMP/previous/dist/index.html"
+          else
+            echo "::warning::Previous tag unavailable. Upgrade test requires a previous build."
+          fi
+      - name: Rebuild the source archive in isolation
+        run: |
+          python scripts/release.py
+          (cd release/* && sha256sum -c SHA256SUMS)
+          unzip -q release/*/*-source.zip -d "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP"/Economics-Atlas-*-source && sha256sum -c SOURCE.sha256 && node build.js && sha256sum -c "$RUNNER_TEMP/checksums" && npm test)
+          unzip -q release/*/*-runtime.zip -d "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP"/Economics-Atlas-*-runtime && sha256sum -c RUNTIME.sha256 && sha256sum -c "$RUNNER_TEMP/runtime-checksums" && python "$GITHUB_WORKSPACE/test/room.py" && python "$GITHUB_WORKSPACE/test/packaged.py")
+      - name: Long simulations and daily ledger reconciliation
+        run: |
+          node test/long-run.js > "$RUNNER_TEMP/long.json"
+          node scripts/simulation-report.js "$RUNNER_TEMP/long.json" > "$RUNNER_TEMP/long.md"
+          diff -u docs/long-run.md "$RUNNER_TEMP/long.md"

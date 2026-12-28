@@ -1,0 +1,25 @@
+name: Bug report / 故障报告
+description: Reproduce a problem with synthetic data / 用模拟数据复现问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: For security concerns follow SECURITY.md privately. Do not upload saves, tokens, room codes or personal data. 安全问题请走私下渠道，不要上传存档、令牌、邀请码或个人信息。
+  - type: input
+    id: environment
+    attributes:
+      label: Version, OS, browser and launch method / 版本、系统、浏览器和启动方式
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, mode, role, seed, day and settings / 步骤、模式、身份、种子、日期与设置
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and observed values / 预期和实际数值
+    validations:
+      required: true

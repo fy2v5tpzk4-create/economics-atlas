@@ -1,0 +1,68 @@
+.ea-class{min-width:0}
+.ea-class button,.ea-print button{min-height:44px;touch-action:manipulation}
+.ea-tabs,.ea-options,.ea-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ea-tabs button,.ea-options button{font-weight:600}
+.ea-class [aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.ea-actions{justify-content:space-between}
+.ea-actions h2{margin:0}
+.ea-graph{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(255px,1fr);align-items:start;gap:14px}
+.ea-canvas svg{display:block;width:100%;height:auto}
+.ea-canvas{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ea-canvas:active{cursor:grabbing}
+.ea-key{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
+.ea-key span{font-weight:700}
+.ea-key span:before{content:'';display:inline-block;vertical-align:middle;width:18px;border-top:4px solid #096bba;margin-right:6px}
+.ea-key span+span:before{border-color:#aa4e11}
+.ea-options{margin:10px 0}
+.ea-options button{flex:1;padding:6px}
+.ea-class label{display:block;font-weight:550;margin-top:10px}
+.ea-class output{float:right;color:var(--accent)}
+.ea-tools input{display:block;width:100%;accent-color:var(--accent);border:0;padding:0}
+.ea-result{padding:12px;background:var(--soft);border-radius:8px;margin:10px 0 16px}
+.ea-policy table{table-layout:fixed;margin-bottom:12px}
+.ea-policy td,.ea-policy th{overflow-wrap:anywhere}
+.ea-policy small{display:block}
+.ea-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
+.ea-notes textarea{display:block;width:100%;resize:vertical}
+.ea-standalone{max-width:1150px;margin:auto}
+.ea-standalone header{background:#102a2c;color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.ea-standalone header button{background:#203e41}
+.ea-pages{display:grid;gap:16px}
+.ea-sheet{font:15px/1.48 system-ui,sans-serif;color:#142e32;background:white;width:min(100%,800px);margin:auto;padding:28px;border:1px solid #bccdd3;box-sizing:border-box;overflow-wrap:anywhere}
+.ea-sheet h2{font-size:21px;margin:10px 0}
+.ea-sheet p{margin:6px 0}
+.ea-sheet svg{display:block;max-width:100%;width:530px;margin:12px auto}
+.ea-sheet .ea-small,.ea-sheet footer{font-size:12px;color:#405963}
+.ea-sheet footer{border-top:1px solid #9eb2b9;padding-top:6px;margin-top:14px}
+.ea-paper-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:bold;color:#076554;border-bottom:2px solid #076554;padding-bottom:8px}
+.ea-sheet table{border-collapse:collapse;width:100%;table-layout:fixed}
+.ea-sheet td,.ea-sheet th{border:1px solid #bccdd3;padding:4px;text-align:center;color:#142e32;font-size:14px}
+.ea-sheet ol{padding-left:24px;margin:8px 0}
+.ea-sheet li{margin:5px 0}
+.ea-writing div{height:25px;border-bottom:1px solid #a7b7bd}
+.ea-example strong{color:#076554}
+.ea-print{margin:auto;background:#eef3f4;padding:18px}
+.ea-print button{display:block;margin:0 auto 12px;padding:7px 20px;border:0;border-radius:8px;background:#076554;color:white;cursor:pointer}
+@media(max-width:1200px) and (min-width:1051px),(max-width:800px){.ea-graph{grid-template-columns:1fr}.ea-canvas{max-width:560px;margin:auto}}
+@media(max-width:600px){
+ .ea-notes{grid-template-columns:1fr}
+ .ea-tabs{gap:5px}
+ .ea-tabs button{padding:5px;flex:1;font-size:14px}
+ .ea-policy td,.ea-policy th{font-size:12px;padding:7px 2px}
+ .ea-policy small{font-size:11px}
+ .ea-sheet,.ea-print{padding:10px}
+ .ea-sheet td,.ea-sheet th{font-size:12px}
+ .ea-standalone h1{font-size:17px}
+}
+@media print{
+ body:has(.ea-pages){background:white!important;margin:0!important;padding:0!important}
+ body:has(.ea-pages) :is(header,aside,nav,#heading,#toast,#notice,#save-state,button,.ea-tabs,.ea-actions){display:none!important}
+ body:has(.ea-pages) :is(#layout,main,#view,.ea-class,.ea-panel,.ea-pages){display:block!important;overflow:visible!important;max-width:none!important;padding:0!important;margin:0!important}
+ .ea-sheet{width:100%;padding:0;border:0;break-after:page;break-inside:avoid;font-size:10.5pt;line-height:1.36;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .ea-sheet:last-child{break-after:auto}
+ .ea-sheet svg{width:132mm;margin:2mm auto}
+ .ea-sheet h2{font-size:15pt;margin:2mm 0}
+ .ea-sheet td,.ea-sheet th{font-size:10pt;padding:1mm}
+ .ea-sheet tr:hover{background:white}
+ .ea-writing div{height:6.5mm}
+}

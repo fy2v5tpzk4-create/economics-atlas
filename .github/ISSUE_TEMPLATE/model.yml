@@ -1,0 +1,20 @@
+name: Model or documentation / 模型或文档反馈
+description: Check a formula, translation, feature proposal or learning activity / 核对公式、翻译、功能建议或练习
+title: "[Review] "
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: Version, module or exercise number / 版本、模块或练习编号
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Observation and proposed change / 当前表现与改进建议
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Assumptions, units, references and test case / 假设、单位、参考来源及用例
