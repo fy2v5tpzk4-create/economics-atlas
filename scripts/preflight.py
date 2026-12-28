@@ -49,7 +49,16 @@ def check_history():
         if git('cat-file','-t',oid).strip()==b'blob':
             inspect(name,git('cat-file','blob',oid))
             count+=1
-    inspect('commit subjects and bodies',git('log','--all','--format=%B'))
+    # A GitHub-generated Dependabot trailer contains GitHub's public support address.
+    # Only this exact line on the bot's commits is public. Inspect all other text.
+    bot=b'49699333+dependabot[bot]@users.noreply.github.com'
+    trailer=b'Signed-off-by: dependabot[bot] <support@' b'github.com>'
+    fields=git('log','--all','-z','--format=%ae%x00%B').split(b'\0')
+    require(fields.pop()==b'' and len(fields)%2==0, 'Unexpected Git log format')
+    for author,body in zip(fields[::2],fields[1::2]):
+        if author==bot:
+            body=b'\n'.join(line for line in body.split(b'\n') if line!=trailer)
+        inspect('commit subjects and bodies',body)
     inspect('ref names and tag messages',git('for-each-ref','--format=%(refname) %(contents)','refs/tags'))
     people=git('log','--all','--format=%an%n%ae%n%cn%n%ce').decode().splitlines()
     contacts={v for v in people if '@' in v and not v.endswith(('.invalid','@users.noreply.github.com'))}
